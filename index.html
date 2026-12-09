@@ -1,0 +1,2115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JUNGYUWORLD | Gothic Antique Garden</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=VT323&family=Press+Start+2P&family=Special+Elite&family=Gowun+Batang:wght@700&display=swap" rel="stylesheet">
+<style>
+@font-face {
+  font-family: 'DungGeunMo';
+  src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/noonfonts_six@1.2/DungGeunMo.woff') format('woff');
+  font-weight: normal;
+  font-style: normal;
+}
+
+:root {
+  --gold-light: #fbe5a3;
+  --gold-main: #d4af37;
+  --gold-dark: #634d19;
+  --neon-pink: #ff2a8d;
+  --neon-purple: #b537ff;
+  --neon-green: #00ff9d;
+  --text-cream: #fcefe6;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  min-height: 100%;
+  background-color: #0d0104;
+}
+
+body {
+  background-color: #0d0104;
+  background-image: url('wallpaper.png');
+  background-repeat: repeat-y;
+  background-attachment: scroll;
+  background-size: 100% auto;
+  background-position: center top;
+  color: var(--text-cream);
+  font-family: 'Special Elite', 'DungGeunMo', 'VT323', monospace;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100%;
+  width: 100%;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url('wallpaper.png');
+  background-repeat: repeat-y;
+  background-size: 100% auto;
+  background-position: center top;
+  z-index: -2;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 70%, rgba(13, 1, 4, 0.35) 100%);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* 센스 있는 고딕 눈 내림 캔버스 (빛 번짐 효과 없음, 순수 눈송이만) */
+#gothicSnowCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 950;
+}
+
+.fixed-cobweb-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 110px;
+  height: 110px;
+  pointer-events: none;
+  z-index: 999;
+  filter: drop-shadow(0 0 8px rgba(255, 42, 141, 0.4));
+}
+
+.cobweb-svg {
+  width: 100%;
+  height: 100%;
+}
+
+.hanging-spider {
+  position: fixed;
+  top: 65px;
+  left: 72px;
+  z-index: 1000;
+  cursor: pointer;
+  transform-origin: top center;
+  animation: spiderSwing 3.5s infinite ease-in-out;
+  transition: top 0.4s ease;
+}
+
+@keyframes spiderSwing {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+
+.phone-wrapper {
+  width: 100%;
+  max-width: 480px;
+  background: transparent;
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 70px;
+}
+
+.header-section {
+  width: 100%;
+  text-align: center;
+  padding: 30px 12px 10px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 샹들리에 업그레이드 (촛불 플리커 & 크리스탈 펜던트) */
+.chandelier {
+  width: 220px;
+  height: 85px;
+  margin: 0 auto -2px;
+  display: block;
+  filter: drop-shadow(0 0 14px rgba(251, 229, 163, 0.85)) drop-shadow(0 0 22px var(--neon-pink));
+  transition: transform 0.3s;
+}
+
+.chandelier:hover {
+  transform: scale(1.04);
+}
+
+.candle-flame {
+  animation: flameFlicker 1.8s infinite alternate ease-in-out;
+  transform-origin: center;
+}
+
+@keyframes flameFlicker {
+  0%, 100% { opacity: 0.95; transform: scale(1); filter: drop-shadow(0 0 4px #ff2a8d); }
+  40% { opacity: 0.75; transform: scale(0.9, 1.15); }
+  75% { opacity: 1; transform: scale(1.1, 0.9); filter: drop-shadow(0 0 8px #fbe5a3); }
+}
+
+.main-title {
+  font-family: 'Press Start 2P', 'Cinzel', cursive;
+  font-size: 2.15rem;
+  color: #ffffff;
+  width: 100%;
+  text-align: center;
+  text-shadow: 
+    4px 4px 0px #000,
+    -3px -3px 0px #000,
+    3px -3px 0px #000,
+    -3px 3px 0px #000,
+    0 0 20px var(--neon-pink),
+    0 0 45px var(--neon-purple),
+    0 0 70px rgba(181, 55, 255, 0.6);
+  letter-spacing: -1px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+  line-height: 1.25;
+  word-break: keep-all;
+  display: inline-block;
+  transform: scaleY(1.5);
+  transform-origin: center top;
+}
+
+.full-royal-frame-wrapper {
+  position: relative;
+  width: 95%;
+  max-width: 455px;
+  margin: 78px auto 16px;
+}
+
+.full-royal-frame-inner {
+  background: rgba(14, 3, 7, 0.88);
+  padding: 24px 20px;
+  position: relative;
+  z-index: 2;
+  border-radius: 4px;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  backdrop-filter: blur(2px);
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.85);
+}
+
+.antique-overlay-frame {
+  position: absolute;
+  top: -44px;
+  left: -15px;
+  width: calc(100% + 30px);
+  height: calc(100% + 88px);
+  object-fit: fill;
+  pointer-events: none;
+  z-index: 10;
+  filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.95));
+}
+
+.gothic-box-wrapper {
+  position: relative;
+  width: 95%;
+  max-width: 455px;
+  margin: 24px auto;
+  padding: 8px;
+  background: linear-gradient(135deg, #120306 0%, #2b1f07 25%, #d4af37 50%, #634d19 75%, #120306 100%);
+  border-radius: 6px;
+  box-shadow: 
+    0 15px 30px rgba(0, 0, 0, 0.95),
+    inset 0 0 12px rgba(255, 245, 204, 0.8),
+    0 0 25px rgba(212, 175, 55, 0.4);
+}
+
+.gothic-box-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  border: 2px solid #0d0104;
+  border-radius: 4px;
+  pointer-events: none;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.9);
+}
+
+.gothic-inner-frame {
+  border: 2px solid var(--gold-main);
+  padding: 18px 14px;
+  border-radius: 4px;
+  background: rgba(12, 2, 6, 0.96);
+  position: relative;
+  box-shadow: 
+    inset 0 0 25px rgba(0, 0, 0, 0.95),
+    inset 0 0 10px rgba(212, 175, 55, 0.2);
+}
+
+.section-title {
+  color: var(--gold-light);
+  font-family: 'Cinzel', 'Gowun Batang', serif;
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.5);
+  padding-bottom: 8px;
+  text-shadow: 0 0 10px rgba(212, 175, 55, 0.8), 0 0 20px var(--neon-pink);
+  letter-spacing: 0.5px;
+}
+
+.profile-flex-container {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  width: 100%;
+  padding: 0;
+}
+
+.profile-img-box {
+  width: 125px;
+  height: 175px;
+  flex-shrink: 0;
+  background: #000;
+  border: 2.5px solid var(--gold-main);
+  box-shadow: 0 0 20px rgba(255, 42, 141, 0.6), inset 0 0 12px rgba(212, 175, 55, 0.5);
+  overflow: hidden;
+  position: relative;
+  border-radius: 4px;
+}
+
+.profile-img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-bio {
+  font-size: 0.82rem;
+  color: var(--text-cream);
+  flex-grow: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-top: 4px;
+}
+
+.profile-bio .quote {
+  color: var(--neon-pink);
+  font-style: italic;
+  margin-bottom: 14px;
+  font-size: 0.68rem;
+  display: block;
+  text-shadow: 0 0 8px rgba(255, 42, 141, 0.6);
+  word-break: break-word;
+  line-height: 1.35;
+}
+
+.profile-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-bottom: 10px;
+  line-height: 1.35;
+}
+
+.profile-lines p {
+  font-size: 0.75rem;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.online-tag {
+  color: #4ade80;
+  font-weight: bold;
+  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  text-shadow: 0 0 6px rgba(74, 222, 128, 0.6);
+}
+
+.raw-sns-container {
+  width: 95%;
+  max-width: 455px;
+  margin: 18px auto 40px;
+  padding: 6px 2px;
+}
+
+.pixel-app-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px 10px;
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  align-items: center;
+  justify-items: center;
+}
+
+.pixel-app-grid li {
+  list-style: none !important;
+  width: 100%;
+}
+
+.pixel-app-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-cream);
+  transition: transform 0.2s;
+  cursor: pointer;
+  width: 100%;
+}
+
+.pixel-app-item:hover {
+  transform: translateY(-4px) scale(1.12);
+}
+
+.pixel-icon-box {
+  width: 58px;
+  height: 58px;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 7px;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.95));
+}
+
+.pixel-icon-box svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+.pixel-icon-box svg.insta-icon {
+  width: 50px;
+  height: 50px;
+  transform: translateY(2px);
+}
+
+.pixel-icon-box svg.naver-blog-icon {
+  width: 42px;
+  height: 42px;
+  transform: translateY(3px);
+}
+
+.pixel-icon-box .sns-emoji {
+  font-size: 46px;
+  line-height: 52px;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateY(3px);
+  font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+}
+
+.pixel-app-label {
+  font-family: 'VT323', 'DungGeunMo', monospace;
+  font-size: 0.88rem;
+  line-height: 1.2;
+  margin-top: 2px;
+  text-align: center;
+  color: var(--gold-light);
+  letter-spacing: -0.2px;
+  text-shadow: 0 0 5px #000, 0 0 8px rgba(0,0,0,0.9);
+  white-space: nowrap;
+  word-break: keep-all;
+}
+
+/* ============================================================
+   RETRO CRT TV 업그레이드 (안테나, 브라운관 스캔라인, CH/VOL 노브, 전원 LED)
+============================================================ */
+.retro-tv-section {
+  width: 78%;
+  max-width: 360px;
+  margin: 16px auto 26px;
+  position: relative;
+}
+
+.tv-chassis {
+  background: linear-gradient(145deg, #2b1119 0%, #16040a 50%, #2f1406 100%);
+  border: 3.5px solid var(--gold-main);
+  border-radius: 16px;
+  padding: 14px 12px 12px;
+  box-shadow: 
+    0 18px 40px rgba(0,0,0,0.98),
+    inset 0 0 18px rgba(212, 175, 55, 0.4),
+    0 0 25px rgba(255, 42, 141, 0.25);
+  position: relative;
+}
+
+.tv-antenna-rig {
+  position: absolute;
+  top: -24px;
+  left: 0;
+  right: 0;
+  height: 24px;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.tv-antenna-left {
+  width: 2.5px;
+  height: 28px;
+  background: linear-gradient(to top, var(--gold-main), #fff);
+  transform: rotate(-30deg);
+  transform-origin: bottom center;
+  box-shadow: 0 0 8px var(--gold-light);
+}
+
+.tv-antenna-right {
+  width: 2.5px;
+  height: 28px;
+  background: linear-gradient(to top, var(--gold-main), #fff);
+  transform: rotate(30deg);
+  transform-origin: bottom center;
+  box-shadow: 0 0 8px var(--gold-light);
+}
+
+.tv-screen-bezel {
+  background: #050103;
+  border: 2.5px solid #14040a;
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.98), 0 0 8px rgba(0,0,0,0.9);
+}
+
+.crt-overlay {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: 
+    linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.32) 50%),
+    radial-gradient(circle, transparent 65%, rgba(0, 0, 0, 0.65) 100%);
+  background-size: 100% 3px, 100% 100%;
+  pointer-events: none;
+  z-index: 8;
+  opacity: 0.85;
+}
+
+.tv-static-layer {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image: repeating-radial-gradient(circle at 50% 50%, #fff, #111 0.0001%, #fff 0.0002%);
+  background-size: 3px 3px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9;
+  transition: opacity 0.15s ease;
+}
+
+.tv-osd {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-family: 'Press Start 2P', monospace;
+  font-size: 0.6rem;
+  color: var(--neon-green);
+  text-shadow: 0 0 8px var(--neon-green);
+  z-index: 10;
+  pointer-events: none;
+  letter-spacing: 0.5px;
+}
+
+.tv-screen-inner {
+  width: 100%;
+  height: 175px;
+  background: #000;
+  position: relative;
+}
+
+.tv-screen-inner iframe, .tv-screen-inner #yt-player {
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+.tv-control-deck {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  padding: 0 6px;
+}
+
+.tv-knob-cluster {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.knob-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.knob-label {
+  font-family: 'VT323', 'DungGeunMo', monospace;
+  font-size: 0.72rem;
+  color: var(--gold-light);
+  letter-spacing: 0.5px;
+}
+
+.metal-knob {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffe799 0%, #b89128 50%, #47360e 100%);
+  border: 2px solid #221404;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.9), inset 0 1px 2px #fff;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.metal-knob::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  width: 3px;
+  height: 9px;
+  background: #190e03;
+  border-radius: 1px;
+}
+
+.speaker-grill-stereo {
+  flex-grow: 1;
+  max-width: 110px;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, #120409, #120409 3px, #421e28 3px, #421e28 6px);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  border-radius: 3px;
+  margin: 0 8px;
+}
+
+.tv-power-switch {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.power-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #ff2a8d;
+  box-shadow: 0 0 8px #ff2a8d;
+  transition: all 0.3s;
+}
+
+.power-led.active {
+  background: var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.thumb-card {
+  background: rgba(20, 5, 9, 0.95);
+  border: 1px solid var(--gold-main);
+  border-radius: 3px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-cream);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.2s;
+}
+
+.thumb-card:hover {
+  border-color: var(--neon-pink);
+  box-shadow: 0 0 12px rgba(255, 42, 141, 0.5);
+}
+
+.rec-img-wrapper {
+  position: relative !important;
+  width: 100% !important;
+  aspect-ratio: 1 / 1 !important;
+  background: #050103 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+  padding: 8px !important;
+}
+
+.rec-img-wrapper img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  position: relative;
+  z-index: 2;
+  filter: drop-shadow(0 4px 8px rgba(0,0,0,0.8));
+}
+
+.reel-img-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.reel-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  background: rgba(181, 55, 255, 0.9);
+  color: #fff;
+  font-size: 0.65rem;
+  padding: 3px 7px;
+  border-radius: 2px;
+  font-weight: bold;
+  border: 1px solid var(--gold-light);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.8);
+  font-family: 'VT323', 'DungGeunMo', monospace;
+}
+
+.card-title {
+  padding: 10px 6px;
+  font-size: 0.85rem;
+  text-align: center;
+  line-height: 1.4;
+  font-family: 'DungGeunMo', 'VT323', monospace;
+}
+
+.cbox-container {
+  width: 100%;
+  margin-top: 5px;
+  border: 1px solid var(--gold-main);
+  border-radius: 2px;
+  overflow: hidden;
+  background: #000;
+  box-shadow: inset 0 0 12px #000;
+}
+
+.cbox-container iframe {
+  display: block;
+  width: 100%;
+}
+
+/* 수정구슬 위젯 */
+.crystal-ball-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0 10px;
+  background: transparent;
+  width: 100%;
+}
+
+.crystal-orb-container {
+  position: relative;
+  width: 230px;
+  height: 230px;
+  margin: 12px auto 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: orbFloat 4s infinite ease-in-out;
+  z-index: 20;
+}
+
+@keyframes orbFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-6px); }
+}
+
+.crystal-orb {
+  width: 220px;
+  height: 220px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, #2a0a38 0%, #0d0214 65%, #000000 100%);
+  border: 3.5px solid var(--gold-main);
+  box-shadow:
+    0 0 30px rgba(181, 55, 255, 0.75),
+    0 0 55px rgba(255, 42, 141, 0.35),
+    inset 0 0 30px rgba(181, 55, 255, 0.9),
+    inset -14px -14px 28px rgba(0, 0, 0, 0.95);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.crystal-orb-container:hover .crystal-orb {
+  transform: scale(1.04);
+  box-shadow:
+    0 0 38px rgba(255, 42, 141, 0.9),
+    0 0 65px rgba(181, 55, 255, 0.6),
+    inset 0 0 30px rgba(255, 42, 141, 0.85);
+}
+
+.crystal-orb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.9);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  filter: contrast(1.12) saturate(1.1);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.crystal-orb img.active {
+  opacity: 1 !important;
+  transform: scale(1) !important;
+}
+
+.crystal-orb.gazing {
+  animation: orbPulse 0.5s ease;
+}
+
+@keyframes orbPulse {
+  0% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.06); filter: brightness(1.3) drop-shadow(0 0 15px rgba(255, 42, 141, 0.8)); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+
+.crystal-gloss {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 30% 22%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.12) 22%, transparent 45%),
+    radial-gradient(circle at 72% 80%, rgba(212, 175, 55, 0.28) 0%, transparent 35%);
+  box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.95);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.crystal-placeholder-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: var(--gold-light);
+  font-family: 'DungGeunMo', 'VT323', monospace;
+  font-size: 0.92rem;
+  z-index: 3;
+  padding: 24px;
+  text-shadow: 0 0 10px var(--neon-purple);
+  pointer-events: none;
+  line-height: 1.4;
+  transition: opacity 0.3s ease;
+}
+
+.crystal-placeholder-text.hidden {
+  opacity: 0 !important;
+}
+
+.crystal-pedestal {
+  width: 130px;
+  height: 25px;
+  margin-top: -22px;
+  background: linear-gradient(180deg, #634d19 0%, #d4af37 45%, #3d2c0a 100%);
+  border: 1.5px solid var(--gold-light);
+  border-radius: 50% 50% 8px 8px / 35% 35% 6px 6px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.95), 0 0 12px rgba(212, 175, 55, 0.4);
+  position: relative;
+  z-index: 5;
+}
+
+.crystal-pedestal::after {
+  content: '✦ ☽ ✦';
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  color: #1a0d02;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.crystal-caption {
+  margin-top: 14px;
+  font-family: 'DungGeunMo', 'Gowun Batang', monospace;
+  font-size: 0.85rem;
+  color: #e9d5ff;
+  text-align: center;
+  min-height: 1.4em;
+  text-shadow: 0 0 6px rgba(181, 55, 255, 0.8);
+  padding: 0 15px;
+  word-break: keep-all;
+}
+
+/* ============================================================
+   🔮 3D 고딕 타로 & 운세뽑기 업그레이드
+============================================================ */
+.tarot-arena {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 0 4px;
+}
+
+.tarot-stage {
+  perspective: 1000px;
+  width: 180px;
+  height: 270px;
+  margin: 10px auto 16px;
+  cursor: pointer;
+}
+
+.tarot-card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border-radius: 10px;
+  box-shadow: 0 15px 30px rgba(0,0,0,0.95), 0 0 20px rgba(181, 55, 255, 0.4);
+}
+
+.tarot-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.tarot-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 10px;
+  border: 2px solid var(--gold-main);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tarot-back {
+  background: linear-gradient(135deg, #1b0711 0%, #2f1206 50%, #15030d 100%);
+  box-shadow: inset 0 0 25px rgba(0,0,0,0.95);
+}
+
+.tarot-back-pattern {
+  width: 100%;
+  height: 100%;
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: 
+    radial-gradient(circle, rgba(255, 42, 141, 0.15) 0%, transparent 60%),
+    repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(212, 175, 55, 0.08) 10px, rgba(212, 175, 55, 0.08) 20px);
+}
+
+.tarot-front {
+  background: linear-gradient(145deg, #0e0207 0%, #25091a 100%);
+  transform: rotateY(180deg);
+  box-shadow: inset 0 0 25px rgba(255, 42, 141, 0.2);
+}
+
+.tarot-arcana-name {
+  font-family: 'Cinzel', serif;
+  font-size: 0.9rem;
+  color: #fff;
+  letter-spacing: 1px;
+  text-shadow: 0 0 8px var(--neon-pink);
+  margin-top: 4px;
+}
+
+.tarot-sigil {
+  font-size: 48px;
+  filter: drop-shadow(0 0 14px var(--neon-purple));
+  margin: 8px 0;
+}
+
+.tarot-keywords {
+  font-family: 'DungGeunMo', 'VT323', monospace;
+  font-size: 0.9rem;
+  color: var(--neon-green);
+  text-align: center;
+  letter-spacing: 0.5px;
+}
+
+.fortune-btn {
+  width: 100%;
+  background: linear-gradient(180deg, #3d0e19 0%, #1a050b 100%);
+  border: 1.5px solid var(--neon-pink);
+  color: var(--gold-light);
+  padding: 12px;
+  font-family: 'DungGeunMo', 'VT323', monospace;
+  font-size: 1.15rem;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: all 0.2s;
+  text-shadow: 0 0 6px var(--neon-pink);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.8);
+}
+
+.fortune-btn:hover {
+  background: var(--neon-pink);
+  color: #000;
+  font-weight: bold;
+  box-shadow: 0 0 15px var(--neon-pink);
+}
+
+.tarot-fortune-readout {
+  margin-top: 12px;
+  padding: 12px 14px;
+  background: #000;
+  border: 1px dashed var(--gold-main);
+  border-radius: 4px;
+  color: #e9d5ff;
+  font-size: 0.92rem;
+  text-align: center;
+  line-height: 1.55;
+  word-break: keep-all;
+  font-family: 'DungGeunMo', 'Gowun Batang', monospace;
+  display: none;
+}
+
+/* ============================================================
+   🎋 시시오도시 2.0 업그레이드 (대나무 마디, 물줄기, 파티클, 번뇌 카운터)
+============================================================ */
+.shishi-floating-object {
+  width: 95%;
+  max-width: 455px;
+  margin: 22px auto 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  overflow: visible;
+  border: none;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.shishi-status-bar {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 12px 6px;
+  font-family: 'DungGeunMo', 'VT323', monospace;
+  font-size: 0.95rem;
+  color: var(--gold-light);
+}
+
+.shishi-hint {
+  color: var(--neon-pink);
+  font-size: 0.8rem;
+  animation: pulseHint 2s infinite;
+}
+
+@keyframes pulseHint {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; text-shadow: 0 0 8px var(--neon-pink); }
+}
+
+.shishi-canvas {
+  width: 100%;
+  height: 175px;
+  background: transparent;
+  display: block;
+  filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.98));
+}
+
+.top-right-counter {
+  position: absolute !important;
+  top: 15px !important;
+  right: 15px !important;
+  z-index: 100 !important;
+  background: rgba(10, 2, 5, 0.9) !important;
+  border: 1px solid var(--gold-main) !important;
+  padding: 3px 8px !important;
+  border-radius: 4px !important;
+  font-family: 'VT323', 'DungGeunMo', monospace !important;
+  font-size: 0.85rem !important;
+  color: var(--gold-light) !important;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.95), 0 0 4px var(--neon-pink) !important;
+  letter-spacing: 0.5px !important;
+  pointer-events: none !important;
+}
+
+.powered-footer {
+  margin-top: 22px;
+  text-align: center;
+  font-family: 'VT323', 'DungGeunMo', monospace;
+  font-size: 0.48rem;
+  color: var(--text-cream);
+  opacity: 0.85;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 6px #000;
+}
+
+.powered-footer a {
+  color: #38bdf8;
+  text-decoration: underline;
+  font-weight: bold;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.7);
+  transition: color 0.2s, text-shadow 0.2s;
+}
+
+.powered-footer a:hover {
+  color: #7dd3fc;
+  text-shadow: 0 0 12px rgba(125, 211, 252, 0.95);
+}
+</style>
+</head>
+<body>
+
+<canvas id="gothicSnowCanvas" aria-hidden="true"></canvas>
+
+<div class="fixed-cobweb-container">
+  <svg class="cobweb-svg" viewBox="0 0 200 200">
+    <path d="M0,0 L200,0 M0,0 L0,200 M0,0 L160,160 M0,0 L200,80 M0,0 L80,200" stroke="rgba(255,255,255,0.75)" stroke-width="1.2"/>
+    <path d="M0,0 M20,0 Q20,20 0,20 M50,0 Q50,50 0,50 M90,0 Q90,90 0,90 M140,0 Q140,140 0,140 M190,0 Q190,190 0,190" fill="none" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+    <path d="M0,0 M35,15 Q25,35 15,35 M70,30 Q50,70 30,70 M110,45 Q80,110 45,110 M150,60 Q105,150 60,150" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="0.8"/>
+  </svg>
+</div>
+
+<div class="hanging-spider" id="hangingSpider" title="거미 탭하기">
+  <svg width="40" height="70" viewBox="0 0 40 70">
+    <line x1="20" y1="0" x2="20" y2="40" stroke="rgba(255,255,255,0.8)" stroke-width="1"/>
+    <g transform="translate(20, 48)">
+      <ellipse cx="0" cy="-2" rx="4" ry="3" fill="#111" stroke="#d4af37" stroke-width="0.8"/>
+      <circle cx="0" cy="5" r="6" fill="#080808" stroke="#ff2a8d" stroke-width="1"/>
+      <path d="M-3,-2 Q-10,-8 -12,0 M-4,1 Q-13,-3 -14,6 M-4,4 Q-12,8 -10,14 M-2,6 Q-8,12 -5,17" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+      <path d="M3,-2 Q10,-8 12,0 M4,1 Q13,-3 14,6 M4,4 Q12,8 10,14 M2,6 Q8,12 5,17" fill="none" stroke="#e0e0e0" stroke-width="1"/>
+      <circle cx="-2" cy="4" r="0.8" fill="#ff2a8d"/>
+      <circle cx="2" cy="4" r="0.8" fill="#ff2a8d"/>
+    </g>
+  </svg>
+</div>
+
+<div class="phone-wrapper" id="mainWrapper">
+<div class="top-right-counter" id="totalCounter">TOTAL: 12,000</div>
+
+<!-- 샹들리에 2.0 (촛불 플리커 & 크리스탈 펜던트) -->
+<header class="header-section">
+  <svg class="chandelier" viewBox="0 0 120 60">
+    <path d="M60,0 L60,18 M35,18 L85,18 M20,30 L100,30 M10,42 L110,42" stroke="#d4af37" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M35,18 Q60,35 85,18 M20,30 Q60,50 100,30 M10,42 Q60,65 110,42" fill="none" stroke="rgba(212,175,55,0.7)" stroke-width="0.9"/>
+    <!-- Candle Flames with animated flicker -->
+    <g class="candle-flame">
+      <circle cx="60" cy="18" r="4" fill="#ff2a8d"/>
+      <circle cx="35" cy="30" r="3.2" fill="#fbe5a3"/>
+      <circle cx="85" cy="30" r="3.2" fill="#fbe5a3"/>
+      <circle cx="10" cy="42" r="3" fill="#ff2a8d"/>
+      <circle cx="110" cy="42" r="3" fill="#ff2a8d"/>
+    </g>
+    <!-- Crystal Pendants -->
+    <polygon points="60,24 58,32 60,36 62,32" fill="#b537ff" opacity="0.85"/>
+    <polygon points="35,36 33,44 35,48 37,44" fill="#00f2fe" opacity="0.85"/>
+    <polygon points="85,36 83,44 85,48 87,44" fill="#00f2fe" opacity="0.85"/>
+  </svg>
+  <h1 class="main-title">JUNGYUWORLD</h1>
+</header>
+
+<div class="full-royal-frame-wrapper">
+  <div class="full-royal-frame-inner">
+    <div class="profile-flex-container">
+      <div class="profile-img-box">
+        <img src="profile.jpg" alt="준규 프로필" onerror="this.src='https://placehold.co/120x170/2b0b14/fbe5a3?text=JUNGYU'">
+      </div>
+      
+      <div class="profile-bio">
+        <span class="quote">"if u cant handle me at my worst u dont deserve me at my most ~painful~"</span>
+        <div class="profile-lines">
+          <p><strong>Male / 24</strong></p>
+          <p>E-commerce Boss</p>
+          <p>Based in Asia 🌍</p>
+          <p>Travel & Nomad Life ✈️</p>
+        </div>
+        <span class="online-tag">● Online Now</span>
+      </div>
+    </div>
+  </div>
+  <img src="antique-frame.png" alt="Antique Frame" class="antique-overlay-frame">
+</div>
+
+<div class="raw-sns-container">
+  <ul class="pixel-app-grid">
+    <li>
+      <a href="https://www.instagram.com/ilovechiika" target="_blank" class="pixel-app-item">
+        <div class="pixel-icon-box">
+          <svg class="insta-icon" viewBox="0 0 24 24" fill="none" stroke="#ff2a8d" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+          </svg>
+        </div>
+        <span class="pixel-app-label">인스타그램</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://m.blog.naver.com/ilovechiika" target="_blank" class="pixel-app-item">
+        <div class="pixel-icon-box">
+          <svg class="naver-blog-icon" viewBox="0 0 24 24" fill="#2db400">
+            <path d="M16.273 12.845L7.376 0H0v24h7.726V11.156L16.624 24H24V0h-7.727v12.845z"/>
+          </svg>
+        </div>
+        <span class="pixel-app-label">여행정보</span>
+      </a>
+    </li>
+    <li>
+      <a href="https://naver.me/xmxbkIXM" target="_blank" class="pixel-app-item">
+        <div class="pixel-icon-box"><span class="sns-emoji">🧸</span></div>
+        <span class="pixel-app-label">추천아이템</span>
+      </a>
+    </li>
+    <li>
+      <a href="mailto:jungyuday@gmail.com" class="pixel-app-item">
+        <div class="pixel-icon-box"><span class="sns-emoji">💌</span></div>
+        <span class="pixel-app-label">각종문의</span>
+      </a>
+    </li>
+  </ul>
+</div>
+
+<!-- RETRO TRINITRON CRT TV 2.0 (안테나, 브라운관 스캔라인, 지지직 효과음 & 채널전환, VOL OSD, 전원 LED) -->
+<div class="retro-tv-section">
+  <div class="tv-antenna-rig">
+    <div class="tv-antenna-left"></div>
+    <div class="tv-antenna-right"></div>
+  </div>
+  
+  <div class="tv-chassis">
+    <div class="tv-screen-bezel">
+      <div class="crt-overlay"></div>
+      <div class="tv-static-layer" id="tvStatic"></div>
+      <div class="tv-osd" id="tvOsd">CH-01 · BGM ON</div>
+      <div class="tv-screen-inner" id="tvScreenInner">
+        <div id="yt-player"></div>
+      </div>
+    </div>
+    
+    <div class="tv-control-deck">
+      <div class="tv-knob-cluster">
+        <div class="knob-unit" id="channelKnobUnit" title="채널 돌리기">
+          <div class="metal-knob" id="channelKnob"></div>
+          <span class="knob-label">CH</span>
+        </div>
+        <div class="knob-unit" id="volumeKnobUnit" title="볼륨 조절">
+          <div class="metal-knob" id="volumeKnob"></div>
+          <span class="knob-label">VOL</span>
+        </div>
+      </div>
+
+      <div class="speaker-grill-stereo"></div>
+
+      <div class="tv-power-switch" id="tvPowerBtn" title="전원 켜기/끄기">
+        <div class="power-led active" id="tvPowerLed"></div>
+        <span class="knob-label">POWER</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="gothic-box-wrapper" data-widget="item">
+  <div class="gothic-inner-frame">
+    <div class="section-title">
+      <span>🛒</span> 주인장 추천 아이템
+    </div>
+    <div class="card-grid">
+      <a href="https://naver.me/xB7KN3wD" target="_blank" class="thumb-card">
+        <div class="rec-img-wrapper">
+          <img src="item1.jpg" alt="퍼글러 인형" onerror="this.src='https://placehold.co/200x200/2b0b14/fbe5a3?text=Fuggler'">
+        </div>
+        <span class="card-title">🧸 퍼글러 인형<br>24,900₩</span>
+      </a>
+      <a href="https://naver.me/xuF1C3N6" target="_blank" class="thumb-card">
+        <div class="rec-img-wrapper">
+          <img src="item2.jpg" alt="미피 텀블러" onerror="this.src='https://placehold.co/200x200/2b0b14/fbe5a3?text=Miffy'">
+        </div>
+        <span class="card-title">🥤 미피 텀블러<br>19,900₩</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 수정구슬 위젯 (터치 시 랜덤 사진 환영 즉시 생성) -->
+<div class="crystal-ball-section" id="tarotOrbWidget">
+  <div class="crystal-orb-container" id="crystalOrbContainer" onclick="gazeCrystalBall()" title="구슬을 터치하여 환영 보기">
+    <div class="crystal-orb" id="crystalOrb" onclick="gazeCrystalBall()">
+      <div class="crystal-placeholder-text" id="crystalPlaceholder">
+        ✦ TOUCH THE ORB ✦<br><span style="font-size:0.78rem; color:#d8b4fe; margin-top:5px;">구슬을 눌러 환영 보기</span>
+      </div>
+      <img id="crystalImage" src="" alt="Crystal Vision">
+      <div class="crystal-gloss"></div>
+    </div>
+  </div>
+  <div class="crystal-pedestal" onclick="gazeCrystalBall()"></div>
+  <div class="crystal-caption" id="crystalCaption">수정구슬을 터치해 환영을 엿보세요...</div>
+</div>
+
+<div class="gothic-box-wrapper" data-widget="reel">
+  <div class="gothic-inner-frame">
+    <div class="section-title">
+      <span>🎬</span> 이달의 인기 릴스
+    </div>
+    <div class="card-grid">
+      <a href="https://www.instagram.com/reel/DdI4LLJuVCh/?dlrf=eHRld2ZucG9mZGph" target="_blank" class="thumb-card">
+        <div class="reel-img-wrapper">
+          <img src="reel1.jpg" alt="중국 2732원 숙소" onerror="this.src='https://placehold.co/180x220/2b0b14/ff2a8d?text=China+2732'">
+          <span class="badge">200만 VIEWS</span>
+        </div>
+        <span class="card-title">🔥 중국 2732원 숙소</span>
+      </a>
+      <a href="https://www.instagram.com/reel/DeOqdRrBFfU/?exln=MXE2NGxkYXlqNnZyNg==" target="_blank" class="thumb-card">
+        <div class="reel-img-wrapper">
+          <img src="reel2.jpg" alt="하노이 물가 체감" onerror="this.src='https://placehold.co/180x220/2b0b14/b537ff?text=Hanoi'">
+          <span class="badge">100만 VIEWS</span>
+        </div>
+        <span class="card-title">✨ 하노이 물가 체감</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- 🔮 3D 고딕 타로 & 오늘의 운세뽑기 2.0 (입체 플립 연출 & 영롱한 효과음 & 50가지 찰떡 운세) -->
+<div class="gothic-box-wrapper" data-widget="fortune">
+  <div class="gothic-inner-frame">
+    <div class="section-title">
+      <span>🔮</span> 운명의 고딕 타로 & 오늘의 운세뽑기
+    </div>
+    <div class="tarot-arena">
+      <div class="tarot-stage" id="tarotCardStage" title="카드를 탭하여 운명을 열어보세요!">
+        <div class="tarot-card-inner" id="tarotCardInner">
+          <div class="tarot-face tarot-back">
+            <div class="tarot-back-pattern">
+              <svg width="60" height="60" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="#d4af37" stroke-width="1.8"/>
+                <polygon points="50,15 80,75 20,75" fill="none" stroke="#ff2a8d" stroke-width="1.5"/>
+                <polygon points="50,85 80,25 20,25" fill="none" stroke="#b537ff" stroke-width="1.5"/>
+                <circle cx="50" cy="50" r="10" fill="#d4af37"/>
+              </svg>
+              <div style="font-family:'VT323','DungGeunMo',monospace;color:var(--gold-light);font-size:1.05rem;margin-top:12px;letter-spacing:1px;">
+                TAP TO REVEAL
+              </div>
+            </div>
+          </div>
+          <div class="tarot-face tarot-front">
+            <div class="tarot-arcana-name" id="tarotArcanaName">THE EMPEROR</div>
+            <div class="tarot-sigil" id="tarotSigil">👑</div>
+            <div class="tarot-keywords" id="tarotKeywords">#비즈니스 #통장떡상 #대성공</div>
+          </div>
+        </div>
+      </div>
+      <button class="fortune-btn" id="drawFortuneBtn">🔮 오늘의 운세 뽑기</button>
+      <div class="tarot-fortune-readout" id="fortuneResultBox"></div>
+    </div>
+  </div>
+</div>
+
+<div class="gothic-box-wrapper" data-widget="guestbook">
+  <div class="gothic-inner-frame">
+    <div class="section-title">
+      <span>📖</span> 방명록
+    </div>
+    <div class="cbox-container">
+      <iframe src="https://www3.cbox.ws/box/?boxid=3561896&boxtag=SA5Jcc" width="100%" height="450" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- 🎋 고딕 정원의 시시오도시 2.0 (실시간 대나무 물줄기, 파티클 물튀김, 리얼 '탁!' 타격음, 번뇌 카운터) -->
+<div class="shishi-floating-object" id="shishiWidget" title="화면을 탭하면 물이 가득 차 바로 ‘탁!’ 소리를 냅니다!">
+  <canvas class="shishi-canvas" id="shishiCanvas"></canvas>
+</div>
+
+<footer class="powered-footer">
+  This website is powered by <a href="https://siteddukddak.pages.dev/" target="_blank" rel="noopener noreferrer">myself</a>
+</footer>
+
+</div>
+
+<script>
+/* ============================================================
+   ❄️ 센스 있는 고딕 눈 내림 효과 (빛 번짐 없음 · 순수 원형 눈송이만 · 부드러운 바람 스웨이)
+============================================================ */
+(function initGothicSnow() {
+  const snowCanvas = document.getElementById('gothicSnowCanvas');
+  if (!snowCanvas) return;
+  const sctx = snowCanvas.getContext('2d');
+
+  let width = 0;
+  let height = 0;
+  let dpr = 1;
+
+  function resizeSnow() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    snowCanvas.width = Math.floor(width * dpr);
+    snowCanvas.height = Math.floor(height * dpr);
+    snowCanvas.style.width = width + 'px';
+    snowCanvas.style.height = height + 'px';
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+
+  resizeSnow();
+  window.addEventListener('resize', resizeSnow);
+
+  const isMobile = width < 520;
+  const flakeCount = isMobile ? 48 : 72;
+
+  function createFlake(startRandomY = false) {
+    const isStar = Math.random() < 0.16; // 16%만 섬세한 4각 눈꽃 결정, 나머지는 고운 눈송이
+    const depth = 0.35 + Math.random() * 0.65; // 원근감 깊이(0.35~1.0)
+    const baseRadius = isStar
+      ? (2.2 + depth * 2.2)
+      : (1.0 + depth * 2.1);
+
+    const tintRoll = Math.random();
+    let color = '255, 250, 248';
+    if (tintRoll < 0.14) color = '251, 229, 163'; // 은은한 골드 크림
+    else if (tintRoll < 0.24) color = '244, 214, 255'; // 아주 연한 라벤더/핑크 기운
+
+    return {
+      x: Math.random() * width,
+      y: startRandomY ? Math.random() * height : -12 - Math.random() * 60,
+      r: baseRadius,
+      vy: 0.45 + depth * 1.05, // 차분하고 여유로운 낙하 속도
+      vx: (Math.random() - 0.5) * 0.25,
+      swayAmp: 0.35 + depth * 0.85,
+      swaySpeed: 0.008 + Math.random() * 0.012,
+      swayPhase: Math.random() * Math.PI * 2,
+      alpha: 0.25 + depth * 0.55,
+      isStar,
+      rot: Math.random() * Math.PI * 2,
+      vRot: (Math.random() - 0.5) * 0.015,
+      color
+    };
+  }
+
+  const flakes = Array.from({ length: flakeCount }, () => createFlake(true));
+  let windGust = 0;
+  let windTarget = 0;
+  let gustTimer = 0;
+
+  function stepSnow() {
+    sctx.clearRect(0, 0, width, height);
+
+    gustTimer++;
+    if (gustTimer > 220) {
+      gustTimer = 0;
+      windTarget = (Math.random() - 0.5) * 0.45;
+    }
+    windGust += (windTarget - windGust) * 0.015;
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.swayPhase += f.swaySpeed;
+      f.rot += f.vRot;
+
+      const swayX = Math.sin(f.swayPhase) * f.swayAmp;
+      f.x += f.vx + swayX * 0.06 + windGust * (0.4 + f.r * 0.12);
+      f.y += f.vy;
+
+      if (f.x < -16) f.x = width + 16;
+      else if (f.x > width + 16) f.x = -16;
+
+      if (f.y > height + 16) {
+        flakes[i] = createFlake(false);
+        continue;
+      }
+
+      sctx.beginPath();
+      sctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      sctx.fillStyle = `rgba(${f.color}, ${f.alpha.toFixed(3)})`;
+      sctx.fill();
+    }
+
+    requestAnimationFrame(stepSnow);
+  }
+
+  requestAnimationFrame(stepSnow);
+})();
+
+/* ============================================================
+   WEB AUDIO SOUND SYNTHESIZER (0개 외부 파일, 순수 브라우저 신디사이저)
+============================================================ */
+let audioCtx = null;
+
+function initAudio() {
+  if (!audioCtx) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (AudioContextClass) {
+      audioCtx = new AudioContextClass();
+    }
+  }
+  if (audioCtx && audioCtx.state === 'suspended') {
+    audioCtx.resume();
+  }
+}
+
+// CRT TV 노브 아날로그 정전기 소리
+function playKnobSound() {
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const osc = audioCtx.createOscillator();
+    const gain = audioCtx.createGain();
+    osc.type = 'sawtooth';
+    osc.frequency.setValueAtTime(140, audioCtx.currentTime);
+    osc.frequency.linearRampToValueAtTime(45, audioCtx.currentTime + 0.12);
+    gain.gain.setValueAtTime(0.4, audioCtx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.12);
+    osc.connect(gain);
+    gain.connect(audioCtx.destination);
+    osc.start();
+    osc.stop(audioCtx.currentTime + 0.12);
+  } catch(e){}
+}
+
+// 타로 카드 플립 시 영롱한 펜타토닉 차임
+function playTarotSound() {
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const freqs = [523.25, 659.25, 783.99, 1046.50, 1318.51];
+    freqs.forEach((freq, idx) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.08);
+      gain.gain.setValueAtTime(0, audioCtx.currentTime + idx * 0.08);
+      gain.gain.linearRampToValueAtTime(0.2, audioCtx.currentTime + idx * 0.08 + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.08 + 0.45);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime + idx * 0.08);
+      osc.stop(audioCtx.currentTime + idx * 0.08 + 0.45);
+    });
+  } catch(e){}
+}
+
+// 시시오도시 묵직한 대나무 돌 타격음 ('THOCK')
+function playShishiThockSound() {
+  initAudio();
+  if (!audioCtx) return;
+  try {
+    const now = audioCtx.currentTime;
+    const osc1 = audioCtx.createOscillator();
+    const gain1 = audioCtx.createGain();
+    osc1.type = 'sine';
+    osc1.frequency.setValueAtTime(195, now);
+    osc1.frequency.exponentialRampToValueAtTime(38, now + 0.25);
+    gain1.gain.setValueAtTime(0.9, now);
+    gain1.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+    osc1.connect(gain1);
+    gain1.connect(audioCtx.destination);
+    osc1.start(now);
+    osc1.stop(now + 0.28);
+
+    const osc2 = audioCtx.createOscillator();
+    const gain2 = audioCtx.createGain();
+    osc2.type = 'triangle';
+    osc2.frequency.setValueAtTime(640, now);
+    osc2.frequency.exponentialRampToValueAtTime(120, now + 0.09);
+    gain2.gain.setValueAtTime(0.65, now);
+    gain2.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+    osc2.connect(gain2);
+    gain2.connect(audioCtx.destination);
+    osc2.start(now);
+    osc2.stop(now + 0.1);
+  } catch(e){}
+}
+
+/* ============================================================
+   방문자 카운터 (localStorage)
+============================================================ */
+(function initCounter() {
+  const counterEl = document.getElementById('totalCounter');
+  const baseCount = 12000;
+  let currentCount = localStorage.getItem('jungyu_total_views');
+  
+  if (!currentCount || isNaN(currentCount) || parseInt(currentCount) < baseCount) {
+    currentCount = baseCount + 1;
+  } else {
+    currentCount = parseInt(currentCount) + 1;
+  }
+  
+  localStorage.setItem('jungyu_total_views', currentCount);
+  if(counterEl) counterEl.innerText = 'TOTAL: ' + currentCount.toLocaleString();
+})();
+
+/* ============================================================
+   CRT TV 2.0 (YouTube API & 실시간 채널/볼륨 제어)
+============================================================ */
+const tvChannels = [
+  { id: 'S7y0a8pDKUQ', label: 'CH-01 · CYBER GOTHIC BGM' },
+  { id: '5qap5aO4i9A', label: 'CH-02 · LO-FI CHILL BEATS' },
+  { id: 'jfKfPfyJRdk', label: 'CH-03 · MIDNIGHT SYNTH' }
+];
+let currentChIdx = 0;
+let tvIsOn = true;
+let tvVolume = 80;
+let channelRotation = 0;
+let volumeRotation = 0;
+
+var tag = document.createElement('script');
+tag.src = "https://www.youtube.com/iframe_api";
+var firstScriptTag = document.getElementsByTagName('script')[0];
+firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+var player;
+function onYouTubeIframeAPIReady() {
+  player = new YT.Player('yt-player', {
+    height: '100%',
+    width: '100%',
+    videoId: tvChannels[0].id,
+    playerVars: {
+      'autoplay': 1,
+      'controls': 0,
+      'disablekb': 1,
+      'fs': 0,
+      'modestbranding': 1,
+      'iv_load_policy': 3,
+      'rel': 0,
+      'mute': 1,
+      'loop': 1,
+      'playlist': tvChannels[0].id,
+      'start': 1
+    },
+    events: {
+      'onReady': onPlayerReady
+    }
+  });
+}
+
+function onPlayerReady(event) {
+  event.target.mute();
+  event.target.playVideo();
+
+  function enableAudio() {
+    initAudio();
+    if (player && typeof player.unMute === 'function') {
+      player.unMute();
+      player.setVolume(tvVolume);
+      player.playVideo();
+    }
+    document.removeEventListener('click', enableAudio);
+    document.removeEventListener('touchstart', enableAudio);
+  }
+  document.addEventListener('click', enableAudio);
+  document.addEventListener('touchstart', enableAudio);
+}
+
+// 채널 돌리기
+const channelKnobUnit = document.getElementById('channelKnobUnit');
+const channelKnob = document.getElementById('channelKnob');
+const tvStatic = document.getElementById('tvStatic');
+const tvOsd = document.getElementById('tvOsd');
+
+channelKnobUnit.addEventListener('click', () => {
+  if (!tvIsOn) return;
+  playKnobSound();
+  channelRotation += 45;
+  channelKnob.style.transform = `rotate(${channelRotation}deg)`;
+
+  currentChIdx = (currentChIdx + 1) % tvChannels.length;
+  tvStatic.style.opacity = '0.9';
+  tvOsd.innerText = tvChannels[currentChIdx].label;
+
+  setTimeout(() => {
+    tvStatic.style.opacity = '0';
+    if (player && typeof player.loadVideoById === 'function') {
+      player.loadVideoById({
+        videoId: tvChannels[currentChIdx].id,
+        startSeconds: 0
+      });
+      player.playVideo();
+    }
+  }, 180);
+});
+
+// 볼륨 돌리기
+const volumeKnobUnit = document.getElementById('volumeKnobUnit');
+const volumeKnob = document.getElementById('volumeKnob');
+
+volumeKnobUnit.addEventListener('click', () => {
+  if (!tvIsOn) return;
+  playKnobSound();
+  volumeRotation += 45;
+  volumeKnob.style.transform = `rotate(${volumeRotation}deg)`;
+
+  tvVolume = (tvVolume + 25) % 125;
+  if (tvVolume === 0) tvVolume = 25;
+  if (player && typeof player.setVolume === 'function') {
+    player.setVolume(tvVolume);
+  }
+  tvOsd.innerText = `VOL: ${tvVolume}% [${'█'.repeat(Math.round(tvVolume/20))}]`;
+  setTimeout(() => {
+    if (tvIsOn) tvOsd.innerText = tvChannels[currentChIdx].label;
+  }, 1500);
+});
+
+// 전원 버튼
+const tvPowerBtn = document.getElementById('tvPowerBtn');
+const tvPowerLed = document.getElementById('tvPowerLed');
+const tvScreenInner = document.getElementById('tvScreenInner');
+
+tvPowerBtn.addEventListener('click', () => {
+  playKnobSound();
+  tvIsOn = !tvIsOn;
+  if (tvIsOn) {
+    tvPowerLed.classList.add('active');
+    tvScreenInner.style.display = 'block';
+    tvStatic.style.opacity = '0.7';
+    setTimeout(() => { tvStatic.style.opacity = '0'; }, 200);
+    tvOsd.innerText = tvChannels[currentChIdx].label;
+    if (player && typeof player.playVideo === 'function') player.playVideo();
+  } else {
+    tvPowerLed.classList.remove('active');
+    tvScreenInner.style.display = 'none';
+    tvOsd.innerText = 'POWER OFF';
+    if (player && typeof player.pauseVideo === 'function') player.pauseVideo();
+  }
+});
+
+/* ============================================================
+   수정구슬 위젯 로직 (100장 엄선 비전 풀 유지)
+============================================================ */
+const mysticCaptions = [
+  "✦ 시공간의 틈새에서 낯선 환영이 비칩니다 ✦",
+  "☽ 수정구슬 너머 미지의 세계가 열렸습니다 ☾",
+  "✧ 어디선가 본 듯한 아련한 기억의 조각 ✧",
+  "🔮 예기치 못한 풍경이 구슬 속에 맺힙니다",
+  "🕯️ 어둠 속에서 피어오른 찬란한 순간의 기록",
+  "🌌 끝없는 우주 어딘가의 찰나가 스쳐 지나갑니다",
+  "🗝️ 봉인되어 있던 비밀스러운 장면이 드러납니다",
+  "✨ 우연이 빚어낸 단 하나뿐인 신비의 환영",
+  "🖤 어둠 속 찬란한 고딕 감성이 피어납니다",
+  "🪐 다른 차원의 기억이 구슬 속으로 흘러듭니다",
+  "🎲 당신의 다음 목적지를 암시하는 계시",
+  "🔥 오늘 밤 예상치 못한 영감이 찾아올 징조"
+];
+
+// 초고속 고화질 엄선 사진 풀 (40종 감성 큐레이션)
+const crystalPhotoPool = [
+  "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1509198397868-475647b2a1e5?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1534447677768-be436bb09401?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1511447333015-45b65e60f6d5?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1533158307587-828f0a76ef46?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1528722828814-77b9b83aafb2?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1517849845537-4d257902454a?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1578632767115-351597cf2477?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1516339901601-2e1b62dc0c45?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1541701494587-cb58502866ab?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1523821741446-edb2b68bb7a0?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1531306728370-e2ebd9d7bb99?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1518020382113-a7e8fc38eac9?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1508739773434-c26b3d09e071?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1518895949257-7621c3c786d7?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1511208687438-2c5a5abb810c?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1518837695005-2083093ee35b?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1502082553048-f009c37129b9?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1519750157634-b6d493a0f77c?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1500485035595-cbe6f645feb1?w=400&h=400&fit=crop&q=80&auto=format",
+  "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&h=400&fit=crop&q=80&auto=format"
+];
+
+let lastPhotoIdx = -1;
+function gazeCrystalBall() {
+  const img = document.getElementById('crystalImage');
+  const placeholder = document.getElementById('crystalPlaceholder');
+  const caption = document.getElementById('crystalCaption');
+  const orb = document.getElementById('crystalOrb');
+
+  if (typeof playTarotSound === 'function') {
+    try { playTarotSound(); } catch (e) {}
+  }
+
+  if (orb) {
+    orb.classList.remove('gazing');
+    void orb.offsetWidth;
+    orb.classList.add('gazing');
+  }
+
+  if (placeholder) {
+    placeholder.classList.add('hidden');
+  }
+
+  let nextIdx;
+  do {
+    nextIdx = Math.floor(Math.random() * crystalPhotoPool.length);
+  } while (nextIdx === lastPhotoIdx && crystalPhotoPool.length > 1);
+  lastPhotoIdx = nextIdx;
+
+  const targetUrl = crystalPhotoPool[nextIdx];
+  const randomMsg = mysticCaptions[Math.floor(Math.random() * mysticCaptions.length)];
+
+  img.style.opacity = '0';
+  img.style.transform = 'scale(0.88)';
+
+  setTimeout(() => {
+    img.src = targetUrl;
+    img.classList.add('active');
+    img.style.opacity = '1';
+    img.style.transform = 'scale(1)';
+    if (caption) {
+      caption.innerText = randomMsg;
+    }
+  }, 60);
+}
+
+function initCrystalBall() {
+  const orbContainer = document.getElementById('crystalOrbContainer');
+  if (orbContainer) {
+    orbContainer.onclick = gazeCrystalBall;
+  }
+  for (let i = 0; i < 4; i++) {
+    const p = new Image();
+    p.src = crystalPhotoPool[i];
+  }
+}
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initCrystalBall);
+} else {
+  initCrystalBall();
+}
+
+/* ============================================================
+   🔮 3D 고딕 타로 & 운세뽑기 2.0 (50가지 찰떡 운세)
+============================================================ */
+const fortunes = [
+  "🔥 [대길] 오늘 올리는 릴스 최소 100만 뷰 터질 알고리즘의 보살핌을 받는 날!",
+  "💸 [금전운] 예상치 못했던 통장 떡상이나 득템 호재가 강하게 들어옵니다.",
+  "✈️ [역마살] 정신 차려보니 무통장 입금으로 편도 비행기 표 끊고 있을 수 있음.",
+  "🖤 [다크 힙스터] 밤 11시 이후 감성이 300% 상승하며 인생샷을 건집니다.",
+  "☕ [무난 대길] 맛있는 커피 한 잔과 함께 온전히 당신만을 위한 느긋한 힐링 타임!",
+  "🧸 [행운] 갖고 싶던 레어 굿즈나 피규어를 당근마켓/우연한 검색에서 발견합니다.",
+  "📈 [비즈니스] 오늘 추진하려는 아이디어가 기가 막힌 대박 수입으로 연결됩니다.",
+  "🌙 [새벽 감성] 야간 인스타 스토리 업로드는 신중하게! 흑역사 방지 부적 발동.",
+  "🍜 [식복운] 오늘 먹는 야식이 올해 먹은 음식 중 손에 꼽을 만큼 맛있을 예정.",
+  "⚡ [추진력] 고민하지 말고 생각나는 대로 바로 실행하면 무조건 성공합니다.",
+  "🛍️ [쇼핑운] 사려고 눈여겨보던 제품이 갑자기 파격 할인 판매에 들어갑니다.",
+  "🎧 [음악운] 평생 소장할 인생 BGM이나 띵곡을 우연히 알고리즘으로 발굴!",
+  "🍀 [뜻밖의 조력자] 카톡을 뒤적이다 뜻밖의 반가운 사람에게 기분 좋은 연락이 옴.",
+  "🎨 [영감 폭발] 오늘따라 창의력이 샘솟아 새로운 프로젝트나 콘텐츠 아이디어 대박.",
+  "🔋 [피로 회복] 오늘은 아무 걱정 없이 꿀잠 자고 인류 최상의 컨디션을 회복할 날.",
+  "🌟 [귀인운] 당신의 진가를 알아보고 서포트해 줄 멋진 인연이 나타납니다.",
+  "🧭 [방향성] 얽히고설켜 답답하던 문제가 아주 깔끔하고 순조롭게 해결됩니다.",
+  "💌 [서프라이즈] 생각지 않은 소소하고 예쁜 선물이 당신의 손에 들려옵니다.",
+  "🥑 [건강운] 맛있는 웰빙 음식을 먹고 몸과 마음이 대단히 가벼워집니다.",
+  "🚗 [드라이브] 뜻밖의 가벼운 산책이나 여행에서 평생 잊지 못할 풍경을 만남.",
+  "🎮 [소소한 승리] 오늘 하는 게임이나 승부에서 압도적인 연승 행진을 달립니다.",
+  "🕯️ [평온운] 잡생각이 다 사라지고 마음의 평화가 고요하게 찾아오는 하루.",
+  "💎 [자기개발] 오늘 배우거나 접하는 지식이 조만간 큰 자산이 되어 돌아옵니다.",
+  "🎁 [무작위 당첨] 소소한 이벤트나 경품 뽑기에 응모하면 당첨 확률 급상승!",
+  "🍰 [달콤한 하루] 당 충전이 완벽하게 이루어지며 입가에 미소가 떠나지 않습니다.",
+  "👑 [주인공 운] 가는 곳마다 사람들의 시선과 인기를 한몸에 받는 인플루언서 데이.",
+  "🕶️ [간지 폭발] 오늘 고른 코디와 패션 감각이 완벽해 인생컷 10장 이상 건짐.",
+  "🗝️ [열쇠운] 막혀 있던 계약이나 통장 잔고 문제에 물꼬가 시원하게 틉니다.",
+  "🌞 [기분 최고] 아침에 눈뜰 때부터 긍정 에너지가 샘솟아 온종일 신나는 하루.",
+  "🛌 [휴식 최적화] 오늘은 칼퇴 후 누워서 넷플릭스 보는 게 최고의 보약입니다.",
+  "🔮 [직관력] 오늘 당신의 촉은 100% 정답입니다. 스스로의 직감을 믿으세요.",
+  "🌈 [힐링운] 뜻밖의 따뜻한 말 한마디에 가슴 깊이 위로를 받는 감동적인 순간.",
+  "🍔 [맛집 성공] 오늘 처음 방문하는 식당이나 메뉴 선택이 대성공을 거듭니다.",
+  "💡 [신의 한 수] 신선한 기획이나 묘안이 번개처럼 뇌리를 스치고 지나간다.",
+  "🎯 [목표 달성] 미루고 미뤄왔던 숙제나 과제를 완벽하게 털어내는 청량한 날.",
+  "🚀 [상승 기류] 사업이나 개인 채널의 성장이 폭발적으로 가속화됩니다.",
+  "📷 [사진운] 막 찍어도 화보처럼 나오는 기적의 인스타샷 생성 데이.",
+  "💰 [소액 횡재] 옷 주머니나 잊고 있던 계좌에서 꽁돈을 발견하게 될 확률 95%.",
+  "🧩 [귀여운 운] 오늘 길에서 만나는 강아지나 고양이가 당신에게 꼬리를 칩니다.",
+  "🍿 [엔터테인먼트] 몰입도 최상의 웹툰, 드라마, 영화를 발견해 시간이 순삭됨.",
+  "🏰 [나만의 아지트] 취향에 딱 맞는 힙하고 멋진 신상 카페나 스팟을 찾아냄.",
+  "🛡️ [액운 퇴치] 나를 괴롭히던 짜증 나는 상황이나 악재가 말끔히 씻겨나간다.",
+  "🍹 [여유 만점] 걱정거리 없는 평화로운 오후 잔잔한 음악과 함께 여유 누리기.",
+  "🔮 [운명적 만남] 당신의 감성과 통하는 뜻밖의 인연이나 친구를 얻게 됨.",
+  "🥇 [능력 인정] 주변 사람들에게 나의 실력과 센스를 인정받아 으쓱해지는 하루.",
+  "💤 [딥슬립 대기] 침대에 눕자마자 3초 만에 기절하듯 깊은 단잠에 빠진답니당.",
+  "🎈 [소소한 기쁨] 별것 아닌 일에도 배꼽 잡고 웃게 되는 즐거운 에피소드 발생.",
+  "🌊 [스무스 데이] 아무런 장애물 없이 모든 일정이 착착 맞춰 진행되는 순풍운.",
+  "🕯️ [새벽 운세] 감성 가슴에 남는 새벽녘 나만의 집중력이 최고조로 치솟는 시간.",
+  "🎉 [축하받을 일] 기대하지 않았던 뜻밖의 기쁜 소식이 전달될 예감!"
+];
+
+const arcanas = [
+  { name: "THE EMPEROR", sigil: "👑", keywords: "#비즈니스 #통장떡상 #대성공" },
+  { name: "WHEEL OF FORTUNE", sigil: "☸️", keywords: "#알고리즘폭발 #기회 #대반전" },
+  { name: "THE MAGICIAN", sigil: "🪄", keywords: "#창의력 #만능해결 #신의한수" },
+  { name: "THE CHARIOT", sigil: "⚡", keywords: "#폭풍질주 #실행력 #압도적승리" },
+  { name: "THE STAR", sigil: "🌟", keywords: "#소원성취 #인생샷 #희망" },
+  { name: "THE SUN", sigil: "🌞", keywords: "#대길 #에너지충만 #기쁨" },
+  { name: "THE HERMIT", sigil: "🕯️", keywords: "#심야감성 #나만의시간 #통찰력" }
+];
+
+const tarotStage = document.getElementById('tarotCardStage');
+const tarotInner = document.getElementById('tarotCardInner');
+const tarotArcanaName = document.getElementById('tarotArcanaName');
+const tarotSigil = document.getElementById('tarotSigil');
+const tarotKeywords = document.getElementById('tarotKeywords');
+const drawFortuneBtn = document.getElementById('drawFortuneBtn');
+const fortuneBox = document.getElementById('fortuneResultBox');
+
+function triggerTarotDraw() {
+  playTarotSound();
+
+  const randArcana = arcanas[Math.floor(Math.random() * arcanas.length)];
+  const randFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+
+  tarotArcanaName.innerText = randArcana.name;
+  tarotSigil.innerText = randArcana.sigil;
+  tarotKeywords.innerText = randArcana.keywords;
+
+  tarotInner.classList.remove('is-flipped');
+  setTimeout(() => {
+    tarotInner.classList.add('is-flipped');
+    fortuneBox.innerHTML = `<strong>[${randArcana.name}]</strong><br>${randFortune}`;
+    fortuneBox.style.display = 'block';
+  }, 100);
+}
+
+drawFortuneBtn.addEventListener('click', triggerTarotDraw);
+tarotStage.addEventListener('click', triggerTarotDraw);
+
+/* ============================================================
+   🎋 시시오도시 2.0 (실시간 대나무 물줄기, 파티클 물튀김, 리얼 '탁!' 타격음, 번뇌 카운터)
+============================================================ */
+const canvas = document.getElementById('shishiCanvas');
+const ctx = canvas.getContext('2d');
+const widget = document.getElementById('shishiWidget');
+const cleansedEl = document.getElementById('cleansedCount');
+
+let cleansedCount = 0;
+let waterLevel = 0;
+let angle = 0;
+let isTipping = false;
+let splashDrops = [];
+
+function resizeCanvas() {
+  canvas.width = widget.clientWidth;
+  canvas.height = 175;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+widget.addEventListener('click', function() {
+  waterLevel = 100;
+});
+
+class SplashDrop {
+  constructor(x, y) {
+    this.x = x;
+    this.y = y;
+    this.vx = (Math.random() - 0.5) * 5;
+    this.vy = -Math.random() * 4 - 1.5;
+    this.radius = Math.random() * 2.5 + 1;
+    this.alpha = 1;
+  }
+  update() {
+    this.x += this.vx;
+    this.y += this.vy;
+    this.vy += 0.25;
+    this.alpha -= 0.04;
+  }
+  draw(ctx) {
+    ctx.fillStyle = `rgba(0, 242, 254, ${this.alpha})`;
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
+function drawShishi() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  const cx = canvas.width / 2;
+  const cy = 95;
+  
+  // 1. Mossy Stone Tsukubai Basin
+  ctx.fillStyle = '#1c1218';
+  ctx.beginPath();
+  ctx.ellipse(cx + 45, cy + 42, 38, 16, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 1.8;
+  ctx.stroke();
+
+  // Water inside basin
+  ctx.fillStyle = 'rgba(0, 242, 254, 0.45)';
+  ctx.beginPath();
+  ctx.ellipse(cx + 45, cy + 41, 28, 10, 0, 0, Math.PI * 2);
+  ctx.fill();
+  
+  // 2. Upper Bamboo Water Spout
+  ctx.fillStyle = '#2d4b1a';
+  ctx.strokeStyle = '#fbe5a3';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.rect(cx - 75, 12, 50, 16);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#1e3311';
+  ctx.fillRect(cx - 45, 10, 4, 20);
+
+  // Flowing Water Stream
+  ctx.fillStyle = 'rgba(0, 242, 254, 0.75)';
+  ctx.beginPath();
+  ctx.rect(cx - 30, 24, 4, cy - 32 + (angle * 10));
+  ctx.fill();
+  
+  if (waterLevel >= 100 && !isTipping) {
+    isTipping = true;
+    playShishiThockSound();
+    cleansedCount++;
+    if (cleansedEl) cleansedEl.innerText = cleansedCount;
+
+    for (let i = 0; i < 18; i++) {
+      splashDrops.push(new SplashDrop(cx + 42, cy + 36));
+    }
+  }
+  
+  if (isTipping) {
+    angle += 0.088;
+    if (angle >= 0.7) waterLevel = 0;
+    if (angle >= 0.78) isTipping = false;
+  } else {
+    if (angle > 0) {
+      angle -= 0.048;
+    } else {
+      angle = 0;
+      waterLevel += 0.38;
+    }
+  }
+  
+  // 3. Main Rocker Bamboo Tube
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.rotate(angle);
+  
+  const tubeGrad = ctx.createLinearGradient(-65, -12, 55, 12);
+  tubeGrad.addColorStop(0, '#3f6828');
+  tubeGrad.addColorStop(0.5, '#4f8034');
+  tubeGrad.addColorStop(1, '#2a4719');
+
+  ctx.fillStyle = tubeGrad;
+  ctx.strokeStyle = '#fbe5a3';
+  ctx.lineWidth = 1.8;
+  ctx.beginPath();
+  ctx.rect(-65, -11, 115, 22);
+  ctx.fill();
+  ctx.stroke();
+  
+  ctx.fillStyle = '#1e3311';
+  ctx.fillRect(-15, -12, 5, 24);
+  ctx.fillRect(25, -12, 5, 24);
+  
+  if (isTipping && angle > 0.35) {
+    ctx.fillStyle = 'rgba(0, 242, 254, 0.85)';
+    ctx.beginPath();
+    ctx.arc(50, 0, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  
+  ctx.restore();
+  
+  // 4. Stand Post / Pivot
+  ctx.fillStyle = '#5c4516';
+  ctx.strokeStyle = '#d4af37';
+  ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.rect(cx - 7, cy - 4, 14, 55);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#ff2a8d';
+  ctx.beginPath();
+  ctx.arc(cx, cy, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Splashes
+  splashDrops = splashDrops.filter(drop => drop.alpha > 0);
+  splashDrops.forEach(drop => {
+    drop.update();
+    drop.draw(ctx);
+  });
+  
+  requestAnimationFrame(drawShishi);
+}
+
+requestAnimationFrame(drawShishi);
+
+// 거미 클릭 상호작용
+const spiderEl = document.getElementById('hangingSpider');
+spiderEl.addEventListener('click', () => {
+  spiderEl.style.top = '25px';
+  setTimeout(() => {
+    spiderEl.style.top = '65px';
+  }, 450);
+});
+</script>
+</body>
+</html>
